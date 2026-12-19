@@ -1,5 +1,27 @@
+# Python environment and caches
 .venv/
-data/
 __pycache__/
-.DS_Store
+*.pyc
 .ipynb_checkpoints/
+
+# Data: never committed, rebuilt by src/download_data.py
+data/
+*.parquet
+*.csv
+*.xlsx
+*.duckdb
+*.duckdb.wal
+*.pkl
+
+# Secrets and local config
+.env
+*.pem
+*.key
+
+# Tableau workbooks with extracts embedded
+*.twbx
+*.hyper
+
+# OS and editor clutter
+.DS_Store
+.vscode/
