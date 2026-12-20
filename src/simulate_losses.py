@@ -17,12 +17,16 @@ Poisson thinning splits claims into two independent streams:
       GPD and paid up to the per-claim cap
 
 Years are simulated in chunks so memory stays low on a small server.
+Peak memory is measured by the process itself, so no extra system
+tools are needed.
 
 Run from the repo root after fit_severity_splice.py:
     python src/simulate_losses.py --years 10000
 """
 
 import argparse
+import resource
+import sys
 import time
 from pathlib import Path
 
@@ -85,8 +89,18 @@ def var_tvar(losses: np.ndarray, level: float) -> tuple:
     return var, losses[losses >= var].mean()
 
 
+def peak_memory_mb() -> float:
+    """Peak memory of this process in MB.
+
+    The operating system reports kilobytes on Linux and bytes on macOS.
+    """
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return peak / 1024**2 if sys.platform == "darwin" else peak / 1024
+
+
 def main() -> None:
     """Simulate, check the mean against the exact value, and save."""
+    t0 = time.time()
     ap = argparse.ArgumentParser()
     ap.add_argument("--years", type=int, default=10_000)
     ap.add_argument("--chunk", type=int, default=10_000)
@@ -130,6 +144,7 @@ def main() -> None:
     print(f"expected claims per year   {lam:,.0f}  "
           f"(large: {lam_tail:,.0f})")
     print(f"xi, sigma, cap             {xi:.3f}, {sigma:,.0f}, {cap:,.0f}")
+    print(f"seed                       {args.seed}")
     print(f"years simulated            {len(losses):,}  ({secs:.1f}s)")
     print(f"\nmean annual loss, sim      {losses.mean() / 1e6:,.1f}M EUR")
     print(f"mean annual loss, exact    {exact_mean / 1e6:,.1f}M EUR")
@@ -142,6 +157,9 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     np.save(OUT_DIR / f"sim_losses_{args.tag}.npy",
             losses.astype(np.float32))
+
+    print(f"\ntotal run time             {time.time() - t0:.1f}s")
+    print(f"peak memory                {peak_memory_mb():.0f} MB")
 
 
 if __name__ == "__main__":
