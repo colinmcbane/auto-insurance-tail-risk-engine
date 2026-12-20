@@ -1,0 +1,12 @@
+nohup: ignoring input
+done base_s2027  peak 538 MB  141.9s
+done base_s2028  peak 540 MB  142.3s
+done base_s2030  peak 546 MB  146.9s
+done base_s2029  peak 551 MB  150.0s
+done base_s2032  peak 549 MB  145.6s
+done base_s2031  peak 549 MB  150.8s
+done base_s2033  peak 549 MB  139.2s
+done base_s2034  peak 550 MB  150.1s
+done base_s2035  peak 550 MB  144.5s
+done base_s2036  peak 551 MB  141.0s
+all 10 seeds finished

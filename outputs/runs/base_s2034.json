@@ -1,0 +1,1 @@
+{"tag": "base_s2034", "seed": 2034, "years": 1000000, "started_utc": "2026-12-20T04:12:23Z", "machine": "Linux 6.12.117+deb13-amd64, 1 cores, Python 3.13.5", "code_sha256": "67091aeee00a", "peak_memory_mb": 550, "run_seconds": 150.1}
