@@ -43,6 +43,11 @@ def main() -> None:
     ap.add_argument("--chunk", type=int, default=1_000)
     ap.add_argument("--seed", type=int, default=2027)
     ap.add_argument("--tag", default="param_test")
+    ap.add_argument("--vary", choices=["all", "shape", "count"],
+                    default="all",
+                    help="which parameters to resample: all, the tail "
+                         "shape (xi, sigma) only, or the large-claim "
+                         "share p_u only")
     args = ap.parse_args()
 
     p = pd.read_parquet(PARAMS_PATH).iloc[0]
@@ -65,10 +70,18 @@ def main() -> None:
     while done < args.years:
         n = min(args.chunk, args.years - done)
         # Resample the claims: the number above u and their sizes.
-        n_exc = boot.binomial(n_claims, p_u)
-        sample = boot.choice(excess, size=n_exc, replace=True)
-        xi_b, _, sigma_b = genpareto.fit(sample, floc=0)
-        p_b = n_exc / n_claims
+        # Count risk: how many claims land above u.
+        if args.vary in ("all", "count"):
+            n_exc = boot.binomial(n_claims, p_u)
+            p_b = n_exc / n_claims
+        else:
+            n_exc, p_b = len(excess), p_u
+        # Shape risk: how heavy the tail is, refitted on resampled claims.
+        if args.vary in ("all", "shape"):
+            sample = boot.choice(excess, size=n_exc, replace=True)
+            xi_b, _, sigma_b = genpareto.fit(sample, floc=0)
+        else:
+            xi_b, sigma_b = p["xi"], p["sigma"]
         draws.append((xi_b, sigma_b, p_b))
 
         chunks.append(simulate_chunk(n, rng, lam * (1 - p_b), lam * p_b,
