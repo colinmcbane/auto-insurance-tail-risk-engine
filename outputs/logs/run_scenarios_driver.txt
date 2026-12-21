@@ -1,0 +1,22 @@
+nohup: ignoring input
+done cap_1m
+done cap_5m
+done cap_10m
+done cap_50m
+done xi_low
+done xi_high
+done infl_arima
+done infl_p95
+done paid_only
+done infl_p99
+done uncapped_b01
+done uncapped_b02
+done uncapped_b03
+done uncapped_b04
+done uncapped_b05
+done uncapped_b07
+done uncapped_b06
+done uncapped_b09
+done uncapped_b08
+done uncapped_b10
+all scenarios finished

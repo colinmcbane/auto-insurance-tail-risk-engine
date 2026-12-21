@@ -67,6 +67,17 @@ def capped_gpd_mean(u, xi, sigma, cap) -> float:
     return u + sigma / (1 - xi) * (1 - (1 + xi * c / sigma) ** (1 - 1 / xi))
 
 
+def refit_sigma(excess: np.ndarray, xi: float) -> float:
+    """Maximum-likelihood GPD scale with the shape held fixed at xi.
+
+    When testing a different xi, refitting sigma keeps the tail anchored
+    to the observed large claims. Changing xi alone would also shift the
+    average large claim, mixing two effects in one scenario.
+    """
+    _, _, scale = genpareto.fit(excess, f0=xi, floc=0)
+    return scale
+
+
 def simulate_chunk(n_years, rng, lam_body, lam_tail, body_m, body_v,
                    u, xi, sigma, cap) -> np.ndarray:
     """Annual total losses for one chunk of simulated years."""
@@ -110,6 +121,10 @@ def main() -> None:
     ap.add_argument("--xi", type=float, default=None)
     ap.add_argument("--sigma", type=float, default=None)
     ap.add_argument("--tag", default="base")
+    ap.add_argument("--sev-factor", type=float, default=1.0,
+                    help="multiply every claim size (inflation scenario)")
+    ap.add_argument("--freq-factor", type=float, default=1.0,
+                    help="multiply claim frequency (paid-only scenario)")
     args = ap.parse_args()
 
     p = pd.read_parquet(PARAMS_PATH).iloc[0]
@@ -122,7 +137,19 @@ def main() -> None:
     body = x[x <= u]
     body_m, body_v = body.mean(), body.var()
 
+    # xi scenario: refit sigma on the same exceedances (see refit_sigma).
+    if args.xi is not None and args.sigma is None:
+        sigma = refit_sigma(x[x > u] - u, xi)
+
+    # Inflation scales every claim, so the threshold and the GPD scale
+    # move with it. The cap stays in nominal euros, like a policy limit.
+    f = args.sev_factor
+    u, sigma = u * f, sigma * f
+    body_m, body_v = body_m * f, body_v * f**2
+
     lam, n_pol = portfolio_lambda()
+    # Paid-only lower bound: drop the share of claims with no paid cost.
+    lam *= args.freq_factor
     lam_body, lam_tail = lam * (1 - p_u), lam * p_u
 
     rng = np.random.default_rng(args.seed)

@@ -1,0 +1,15 @@
+policies                   678,013
+expected claims per year   68,039  (large: 684)
+xi, sigma, cap             0.823, 35,683, inf
+seed                       3006
+years simulated            100,000  (14.5s)
+
+mean annual loss, sim      345.3M EUR
+mean annual loss, exact    350.3M EUR
+std annual loss            705.6M EUR
+VaR 99.5% (1 in 200)       1,065.1M EUR
+TVaR 99.5%                 3,397.3M EUR
+capital = VaR - mean       719.8M EUR
+
+total run time             15.5s
+peak memory                509 MB
