@@ -1,0 +1,115 @@
+view,return_period_years,loss_eur_m
+Base model,2,311.17696
+Base model,3,320.131744
+Base model,4,325.580864
+Base model,5,329.471168
+Base model,6,332.474528
+Base model,7,334.918016
+Base model,8,336.965632
+Base model,9,338.724448
+Base model,10,340.273952
+Base model,11,341.652704
+Base model,12,342.882688
+Base model,13,344.007936
+Base model,15,345.980672
+Base model,16,346.85891399999997
+Base model,18,348.43648
+Base model,20,349.82960319999995
+Base model,23,351.635008
+Base model,25,352.70912128
+Base model,28,354.1541554285714
+Base model,31,355.426144
+Base model,34,356.5788527058823
+Base model,38,357.94150821052637
+Base model,42,359.1529645714285
+Base model,47,360.499968
+Base model,50,361.24550528
+Base model,52,361.7172904615384
+Base model,58,362.9916871724137
+Base model,65,364.3130427076924
+Base model,72,365.476736
+Base model,80,366.685088
+Base model,89,367.8776
+Base model,99,369.05989818181826
+Base model,100,369.171648
+Base model,109,370.14834847706425
+Base model,122,371.39317665573776
+Base model,135,372.495328
+Base model,150,373.64992128
+Base model,167,374.8259541077843
+Base model,185,375.9357377729731
+Base model,200,376.7705608000001
+Base model,206,377.08488077669904
+Base model,229,378.20553222707423
+Base model,254,379.2570096377953
+Base model,283,380.39009831802116
+Base model,314,381.4690740382165
+Base model,349,382.5735251805158
+Base model,388,383.66347562886597
+Base model,431,384.76740603248265
+Base model,478,385.801264
+Base model,500,386.27350432000003
+Base model,532,386.8898907067668
+Base model,591,387.93996101522873
+Base model,656,388.996245024391
+Base model,729,390.06836898765516
+Base model,810,391.0522638222215
+Base model,900,392.06712288000057
+Base model,1000,393.094496064
+With parameter uncertainty,2,309.723344
+With parameter uncertainty,3,324.96588800000006
+With parameter uncertainty,4,334.68154400000003
+With parameter uncertainty,5,341.79856
+With parameter uncertainty,6,347.402384
+With parameter uncertainty,7,352.03896685714284
+With parameter uncertainty,8,355.981312
+With parameter uncertainty,9,359.394592
+With parameter uncertainty,10,362.3934112
+With parameter uncertainty,11,365.0926749090909
+With parameter uncertainty,12,367.536384
+With parameter uncertainty,13,369.77562584615384
+With parameter uncertainty,15,373.7206848
+With parameter uncertainty,16,375.50881
+With parameter uncertainty,18,378.72724800000003
+With parameter uncertainty,20,381.57283519999993
+With parameter uncertainty,23,385.29918191304347
+With parameter uncertainty,25,387.550336
+With parameter uncertainty,28,390.57543542857144
+With parameter uncertainty,31,393.26852748387086
+With parameter uncertainty,34,395.71072
+With parameter uncertainty,38,398.6171410526317
+With parameter uncertainty,42,401.2326194285714
+With parameter uncertainty,47,404.13994212765954
+With parameter uncertainty,50,405.73268415999974
+With parameter uncertainty,52,406.7356904615384
+With parameter uncertainty,58,409.5399006896551
+With parameter uncertainty,65,412.4434624000003
+With parameter uncertainty,72,415.049156
+With parameter uncertainty,80,417.71354360000066
+With parameter uncertainty,89,420.4051466067416
+With parameter uncertainty,99,423.0753861818186
+With parameter uncertainty,100,423.34112031999996
+With parameter uncertainty,109,425.4543260183493
+With parameter uncertainty,122,428.2951032131148
+With parameter uncertainty,135,430.86154880000004
+With parameter uncertainty,150,433.50874688
+With parameter uncertainty,167,436.1940351616764
+With parameter uncertainty,185,438.7680773189192
+With parameter uncertainty,200,440.69116896000014
+With parameter uncertainty,206,441.4108883883495
+With parameter uncertainty,229,444.05567622707423
+With parameter uncertainty,254,446.63732245669297
+With parameter uncertainty,283,449.2704312084805
+With parameter uncertainty,314,451.8111943949045
+With parameter uncertainty,349,454.4178737879656
+With parameter uncertainty,388,457.01599810309256
+With parameter uncertainty,431,459.53166232946893
+With parameter uncertainty,478,462.008112
+With parameter uncertainty,500,463.1600022400004
+With parameter uncertainty,532,464.63327025563797
+With parameter uncertainty,591,467.07197693401025
+With parameter uncertainty,656,469.6013180487807
+With parameter uncertainty,729,472.04164701234794
+With parameter uncertainty,810,474.5485329777733
+With parameter uncertainty,900,477.0615635200014
+With parameter uncertainty,1000,479.54979302400017

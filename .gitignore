@@ -25,3 +25,5 @@ data/
 # OS and editor clutter
 .DS_Store
 .vscode/
+# Summary tables for Tableau, no policy-level data
+!outputs/tableau/*.csv

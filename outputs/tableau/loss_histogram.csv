@@ -1,0 +1,145 @@
+view,loss_eur_m,share_of_years
+Base model,240,0.0
+Base model,245,0.0
+Base model,250,1e-07
+Base model,255,5.1e-06
+Base model,260,8.86e-05
+Base model,265,0.0008048
+Base model,270,0.0042429
+Base model,275,0.0139019
+Base model,280,0.0315092
+Base model,285,0.0542085
+Base model,290,0.0759223
+Base model,295,0.0919577
+Base model,300,0.10087
+Base model,305,0.102708
+Base model,310,0.0986534
+Base model,315,0.0895778
+Base model,320,0.0774053
+Base model,325,0.0643331
+Base model,330,0.0517128
+Base model,335,0.0402189
+Base model,340,0.0302443
+Base model,345,0.0222819
+Base model,350,0.0159687
+Base model,355,0.0111947
+Base model,360,0.0077102
+Base model,365,0.0051807
+Base model,370,0.0034057
+Base model,375,0.0022267
+Base model,380,0.0014001
+Base model,385,0.0008851
+Base model,390,0.0005613
+Base model,395,0.0003371
+Base model,400,0.0002023
+Base model,405,0.0001234
+Base model,410,7.02e-05
+Base model,415,3.53e-05
+Base model,420,1.97e-05
+Base model,425,1.51e-05
+Base model,430,8.4e-06
+Base model,435,4e-06
+Base model,440,2.1e-06
+Base model,445,1.1e-06
+Base model,450,6e-07
+Base model,455,4e-07
+Base model,460,1e-07
+Base model,465,1e-07
+Base model,470,1e-07
+Base model,475,1e-07
+Base model,480,1e-07
+Base model,485,0.0
+Base model,490,0.0
+Base model,495,0.0
+Base model,500,0.0
+Base model,505,0.0
+Base model,510,0.0
+Base model,515,0.0
+Base model,520,0.0
+Base model,525,0.0
+Base model,530,0.0
+Base model,535,0.0
+Base model,540,0.0
+Base model,545,0.0
+Base model,550,0.0
+Base model,555,0.0
+Base model,560,0.0
+Base model,565,0.0
+Base model,570,0.0
+Base model,575,0.0
+Base model,580,0.0
+Base model,585,0.0
+Base model,590,0.0
+Base model,595,0.0
+With parameter uncertainty,240,0.0001337
+With parameter uncertainty,245,0.0006546
+With parameter uncertainty,250,0.0023521
+With parameter uncertainty,255,0.0063084
+With parameter uncertainty,260,0.0132706
+With parameter uncertainty,265,0.0232609
+With parameter uncertainty,270,0.0346859
+With parameter uncertainty,275,0.0459908
+With parameter uncertainty,280,0.0554981
+With parameter uncertainty,285,0.0618677
+With parameter uncertainty,290,0.0655463
+With parameter uncertainty,295,0.0662333
+With parameter uncertainty,300,0.0649584
+With parameter uncertainty,305,0.0625953
+With parameter uncertainty,310,0.0589692
+With parameter uncertainty,315,0.0546371
+With parameter uncertainty,320,0.0500173
+With parameter uncertainty,325,0.045087
+With parameter uncertainty,330,0.0403833
+With parameter uncertainty,335,0.0357858
+With parameter uncertainty,340,0.0314871
+With parameter uncertainty,345,0.027356
+With parameter uncertainty,350,0.0236687
+With parameter uncertainty,355,0.0204644
+With parameter uncertainty,360,0.0175818
+With parameter uncertainty,365,0.014916
+With parameter uncertainty,370,0.0126371
+With parameter uncertainty,375,0.0106468
+With parameter uncertainty,380,0.0090323
+With parameter uncertainty,385,0.0074699
+With parameter uncertainty,390,0.0062997
+With parameter uncertainty,395,0.0052409
+With parameter uncertainty,400,0.0043954
+With parameter uncertainty,405,0.0036328
+With parameter uncertainty,410,0.0030176
+With parameter uncertainty,415,0.0025011
+With parameter uncertainty,420,0.0020791
+With parameter uncertainty,425,0.0016695
+With parameter uncertainty,430,0.0013895
+With parameter uncertainty,435,0.0011362
+With parameter uncertainty,440,0.0009394
+With parameter uncertainty,445,0.0007677
+With parameter uncertainty,450,0.0006381
+With parameter uncertainty,455,0.0005217
+With parameter uncertainty,460,0.0004241
+With parameter uncertainty,465,0.0003515
+With parameter uncertainty,470,0.0002892
+With parameter uncertainty,475,0.0002297
+With parameter uncertainty,480,0.0001796
+With parameter uncertainty,485,0.0001551
+With parameter uncertainty,490,0.0001263
+With parameter uncertainty,495,0.0001008
+With parameter uncertainty,500,8.34e-05
+With parameter uncertainty,505,6.94e-05
+With parameter uncertainty,510,5.14e-05
+With parameter uncertainty,515,4.33e-05
+With parameter uncertainty,520,3.39e-05
+With parameter uncertainty,525,2.67e-05
+With parameter uncertainty,530,2.3e-05
+With parameter uncertainty,535,1.6e-05
+With parameter uncertainty,540,1.37e-05
+With parameter uncertainty,545,1.05e-05
+With parameter uncertainty,550,9.2e-06
+With parameter uncertainty,555,7.9e-06
+With parameter uncertainty,560,6e-06
+With parameter uncertainty,565,5.5e-06
+With parameter uncertainty,570,3.7e-06
+With parameter uncertainty,575,3.3e-06
+With parameter uncertainty,580,2.8e-06
+With parameter uncertainty,585,1.9e-06
+With parameter uncertainty,590,1.6e-06
+With parameter uncertainty,595,5.9e-06
