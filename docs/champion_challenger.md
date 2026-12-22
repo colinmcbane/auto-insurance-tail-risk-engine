@@ -53,11 +53,11 @@ The confirmed weakness is the riskiest decile: both models under-predict it (act
 - **Likely missing data, not wrong model form:** a more flexible model doesn't close the gap, so it probably comes from factors the data doesn't have, such as annual mileage. Fixing it needs richer data (telematics, mileage bands) or an explicit loading, not a different algorithm.
 
 ## Decision
-**Keep the Poisson GLM as the production rating plan and the frequency model for Phase 3. Run LightGBM in shadow mode as a challenger.**
+**Keep the Poisson GLM as the production rating plan. Run LightGBM in shadow mode as a challenger.**
 
 LightGBM is the stronger statistical model: about 50% more deviance explained and a wider 9.0x lift, with no leakage and stable populations. But personal auto rates must be filed with regulators, and every factor has to be explainable. A GLM turns directly into a base rate and relativity tables; 314 trees do not without extra explainability work and governance cost.
 
-Using the GLM in Phase 3 keeps capital consistent with the production rates. The tradeoff is that LightGBM's sharper risk separation isn't in the simulation, which matters mainly for capital by segment rather than for the portfolio total.
+Phase 3 uses neither model. It needs only the portfolio's total claim count, so it uses the overall train claim rate. Differences between drivers matter for pricing, not for the portfolio total, and are not in the simulation.
 
 How the two work together:
 1. **GLM in production:** the filed, transparent rating plan with simple change control.

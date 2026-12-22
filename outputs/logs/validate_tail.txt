@@ -1,0 +1,19 @@
+large claims above u       212  (u = 34,057 EUR)
+fitted xi / sigma          0.823 / 35,683
+Anderson-Darling           0.372  (p = 0.455)
+QQ points outside band     1 of 212
+largest claim              8.04M EUR  (band 1.26M to 60.59M)
+
+xi by threshold (95% bootstrap interval)
+quantile      u  claims    xi    lo    hi  sigma
+  0.9500  9,565    1056 0.938 0.820 1.050  6,704
+  0.9600 11,204     845 0.918 0.804 1.032  8,481
+  0.9700 14,076     634 0.963 0.821 1.097 10,394
+  0.9750 16,379     528 1.028 0.868 1.180 11,339
+  0.9800 19,507     423 1.116 0.901 1.339 12,692
+  0.9850 23,541     317 0.900 0.699 1.101 22,525
+  0.9900 34,057     212 0.823 0.553 1.075 35,683
+  0.9925 44,220     159 0.738 0.454 1.007 50,979
+  0.9950 69,110     106 0.759 0.311 1.088 66,480
+
+saved outputs/figures/tail_qq.png and tail_xi_stability.png

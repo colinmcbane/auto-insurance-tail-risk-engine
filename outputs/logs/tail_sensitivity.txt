@@ -1,0 +1,9 @@
+top 3 claims (Dec 2025 EUR)  8,040,102, 2,567,002, 1,527,788
+tail share p_u at p99        0.01005
+
+                    threshold_u  n_exceed     xi  xi_lo  xi_hi    sigma  sigma_star
+case                                                                               
+p99, all claims         34057.0       212  0.823  0.557  1.051  35683.0      7652.0
+p99, without top 1      34057.0       211  0.744  0.538  0.976  36828.0     11475.0
+p99, without top 2      34057.0       210  0.688  0.479  0.906  37559.0     14114.0
+p99.5, all claims       69110.0       106  0.759  0.367  1.087  66480.0     14047.0

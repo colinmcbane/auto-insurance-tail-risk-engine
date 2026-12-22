@@ -1,0 +1,10 @@
+                               mean    var   tvar  capital
+method                                                    
+FFT, step 10,000 EUR          313.5  376.9  387.0     63.3
+FFT, step 5,000 EUR           313.4  376.8  386.9     63.3
+simulation, 10,000,000 years  313.4  376.8  386.8     63.3
+
+exact mean (formula)        313.4M EUR
+sim vs FFT, var            -0.00%
+sim vs FFT, tvar           -0.01%
+sim vs FFT, capital        -0.03%
