@@ -1,0 +1,17 @@
+Model A: how rare does it rate the 2022 cost?
+  main  2014 as 1-in-20: 2022 is 1-in-291  FAIL
+  check 2014 as 1-in-15: 2022 is 1-in-119  PASS
+  check 2014 as 1-in-50: 2022 is 1-in-4,613  FAIL
+Model B: 2023 cost 670M, 5% to 95% range 35M to 1059M  PASS
+
+portfolio share 1.53%, price uplift from 2022 1.179, average hail cost 5.9M EUR
+base capital 63.2M EUR
+              hail  avg_cost  capital_alone  capital_with_base  added
+  independent hail      5.93           0.55              63.24   0.01
+clustered, model A      5.93          20.97              64.59   1.36
+clustered, model B      5.93          44.57              70.74   7.51
+cost of repeating 2022 here   29.3M EUR
+
+R24 has 160,601 cars. A storm damaging 16,757 of them (10.4%) costs as much as base capital.
+
+saved outputs/figures/hail_return_periods.png
