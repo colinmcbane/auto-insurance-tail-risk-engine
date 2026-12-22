@@ -1,0 +1,13 @@
+years simulated            1,000,000  (1,000 parameter draws)
+xi draws  5% / 50% / 95%   0.598 / 0.810 / 1.029   (share >= 1: 7.3%)
+
+mean annual loss           314.9M EUR
+VaR 99.5% (1 in 200)       443.0M EUR
+TVaR 99.5%                 466.9M EUR
+capital = VaR - mean       128.1M EUR
+
+years above base VaR       5.90%  (target 0.50%)
+implied return period      1 in 17
+
+total run time             45.3s
+peak memory                505 MB
