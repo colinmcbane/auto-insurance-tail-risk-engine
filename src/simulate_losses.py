@@ -142,7 +142,8 @@ def main() -> None:
         sigma = refit_sigma(x[x > u] - u, xi)
 
     # Inflation scales every claim, so the threshold and the GPD scale
-    # move with it. The cap stays in nominal euros, like a policy limit.
+    # move with it. The cap stays in nominal euros, because it is a fixed
+    # modelling ceiling, not a policy limit.
     f = args.sev_factor
     u, sigma = u * f, sigma * f
     body_m, body_v = body_m * f, body_v * f**2

@@ -4,9 +4,10 @@ assumptions move capital the most.
 
 All 1M-year scenarios use seed 2027, like base_s2027, so each
 difference comes from the changed assumption rather than random noise.
-The uncapped case is shown separately as 10 batches, because with no
-cap the tail is so heavy that the 1-in-200 keeps jumping between
-batches.
+The uncapped case is shown separately as 10 batches. With no cap,
+VaR is about three times the capped VaR but fairly stable between
+batches, while TVaR keeps jumping between batches because the tail
+has infinite variance.
 
 Run from the repo root after copying the server results to the Mac:
     python src/compare_scenarios.py
