@@ -1,0 +1,46 @@
+done xi 0.823 (base)
+done xi 0.69
+done xi 0.95
+done parameter risk
+
+stop loss: 36.3M cover above 340.4M of yearly losses
+capital, saved, recovery and max_margin in M EUR a year; max_load in % of expected recoveries
+
+xi 0.823 (base)
+             treaty  capital  saved  recovery  max_margin_6%  max_load_6%  max_margin_10%  max_load_10%
+     no reinsurance     63.3    0.0       0.0            0.0          NaN             0.0           NaN
+ per-claim above 1M     16.2   47.1      33.2            2.8          8.5             4.7          14.2
+ per-claim above 2M     21.9   41.4      23.6            2.5         10.5             4.1          17.6
+ per-claim above 5M     32.8   30.5      12.8            1.8         14.3             3.0          23.8
+per-claim above 10M     45.3   18.0       5.9            1.1         18.2             1.8          30.4
+          stop loss     28.2   35.1       1.2            2.1        171.0             3.5         285.0
+
+xi 0.69
+             treaty  capital  saved  recovery  max_margin_6%  max_load_6%  max_margin_10%  max_load_10%
+     no reinsurance     45.6    0.0       0.0            0.0          NaN             0.0           NaN
+ per-claim above 1M     14.8   30.8      17.1            1.8         10.8             3.1          18.0
+ per-claim above 2M     18.9   26.7      11.0            1.6         14.6             2.7          24.3
+ per-claim above 5M     26.3   19.3       5.3            1.2         22.0             1.9          36.6
+per-claim above 10M     34.1   11.4       2.2            0.7         30.7             1.1          51.2
+          stop loss     45.6   -0.0       0.0            0.0          0.0             0.0           0.0
+
+xi 0.95
+             treaty  capital  saved  recovery  max_margin_6%  max_load_6%  max_margin_10%  max_load_10%
+     no reinsurance     82.3    0.0       0.0            0.0          NaN             0.0           NaN
+ per-claim above 1M     17.5   64.8      55.7            3.9          7.0             6.5          11.6
+ per-claim above 2M     24.7   57.6      42.0            3.5          8.2             5.8          13.7
+ per-claim above 5M     39.3   43.0      24.7            2.6         10.5             4.3          17.4
+per-claim above 10M     56.5   25.8      12.1            1.6         12.8             2.6          21.3
+          stop loss     55.6   26.7       9.6            1.6         16.6             2.7          27.7
+
+parameter risk
+             treaty  capital  saved  recovery  max_margin_6%  max_load_6%  max_margin_10%  max_load_10%
+     no reinsurance    124.4    0.0       0.0            0.0          NaN             0.0           NaN
+ per-claim above 1M     33.4   91.0      35.9            5.5         15.2             9.1          25.3
+ per-claim above 2M     45.7   78.7      26.1            4.7         18.1             7.9          30.2
+ per-claim above 5M     68.9   55.5      14.7            3.3         22.7             5.5          37.8
+per-claim above 10M     93.0   31.4       7.0            1.9         26.9             3.1          44.8
+          stop loss     92.5   31.9       4.5            1.9         42.8             3.2          71.3
+
+saved outputs/figures/reinsurance_capital.png
+total run time 98s

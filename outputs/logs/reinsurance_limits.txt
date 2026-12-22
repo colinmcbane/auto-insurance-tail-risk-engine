@@ -1,0 +1,30 @@
+
+base: capital without reinsurance 63.2M EUR
+retention yearly_limit  capital  recovery  used_up_%
+       2M    1 x = 18M     59.8      14.5       58.4
+       2M    2 x = 36M     48.4      21.2       20.0
+       2M    3 x = 54M     32.5      23.1        4.5
+       2M         none     21.8      23.6        0.0
+       5M    1 x = 15M     57.2       9.0       36.9
+       5M    2 x = 30M     45.4      12.0        9.2
+       5M    3 x = 45M     35.6      12.7        1.6
+       5M         none     32.8      12.8        0.0
+      10M    1 x = 10M     57.8       4.5       19.0
+      10M    2 x = 20M     50.2       5.7        3.8
+      10M    3 x = 30M     46.2       5.9        0.5
+      10M         none     45.2       5.9        0.0
+
+parameter risk: capital without reinsurance 116.5M EUR
+retention yearly_limit  capital  recovery  used_up_%
+       2M    1 x = 18M    111.8      13.3       54.7
+       2M    2 x = 36M    100.8      20.3       26.3
+       2M    3 x = 54M     86.0      23.6       11.4
+       2M         none     44.4      25.7        0.0
+       5M    1 x = 15M    110.0       8.5       38.1
+       5M    2 x = 30M     98.7      12.3       15.2
+       5M    3 x = 45M     85.4      13.7        5.5
+       5M         none     65.5      14.4        0.0
+      10M    1 x = 10M    111.0       4.5       23.4
+      10M    2 x = 20M    102.8       6.1        8.3
+      10M    3 x = 30M     94.6       6.6        2.7
+      10M         none     87.2       6.9        0.0
