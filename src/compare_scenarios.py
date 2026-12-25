@@ -68,8 +68,13 @@ def main() -> None:
     # Horizontal bars of the capital change, largest effect at the top.
     d = table["capital_vs_base_%"].drop(table.index[0]).sort_values(key=abs)
     fig, ax = plt.subplots(figsize=(8, 5))
-    ax.barh(d.index, d.values,
-            color=np.where(d.values > 0, "#c0392b", "#2c7fb8"))
+    bars = ax.barh(d.index, d.values,
+                   color=np.where(d.values > 0, "#c0392b", "#2c7fb8"))
+    # Percent change at the outer end of each bar, from the plotted values.
+    ax.bar_label(bars, labels=[f"{v:+.0f}%" for v in d.values], padding=3)
+    lo, hi = ax.get_xlim()
+    pad = 0.12 * (hi - lo)
+    ax.set_xlim(lo - pad, hi + pad)
     ax.axvline(0, color="black", linewidth=0.8)
     ax.set_xlabel("Change in 1-in-200 capital vs base (%)")
     ax.set_title(f"What drives capital (base EUR {base['capital']:.1f}M)")
