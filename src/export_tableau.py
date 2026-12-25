@@ -123,14 +123,16 @@ def export_results():
         reinsurance = reinsurance.reset_index()
     save(reinsurance, "reinsurance")
 
-    # Source: outputs/logs/reinsurance_limits.txt (seed 2027, parameter risk)
-    limits = pd.DataFrame(
-        [("EUR 2M", 111.8, 100.8, 86.0, 44.4),
-         ("EUR 5M", 110.0, 98.7, 85.4, 65.5),
-         ("EUR 10M", 111.0, 102.8, 94.6, 87.2)],
-        columns=["retention", "1x layer", "2x layer", "3x layer", "No yearly limit"])
-    save(limits.melt("retention", var_name="yearly_limit",
-                     value_name="capital_eur_m"), "reinsurance_limits")
+    # Average of 10 seeds, parameter risk view, from src/reinsurance_limits.py
+    limits = pd.read_parquet(PROCESSED / "reinsurance_limits.parquet")
+    limits = limits[limits["view"] == "parameter risk"]
+    limits = pd.DataFrame({
+        "retention": "EUR " + limits["retention"],
+        "yearly_limit": limits["yearly_limit"]
+        .str.replace(r" x = .*", "x layer", regex=True)
+        .replace("none", "No yearly limit"),
+        "capital_eur_m": limits["capital"]})
+    save(limits, "reinsurance_limits")
 
     save(pd.read_parquet(PROCESSED / "allocation_bands.parquet"), "capital_by_claim_size")
     regions = pd.read_parquet(PROCESSED / "allocation_regions.parquet")

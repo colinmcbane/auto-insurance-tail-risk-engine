@@ -93,8 +93,11 @@ project does not have.
 
 **Add-on tests**
 - **Reinsurance.** Reinsurer default is not modelled, and no market prices
-  were available. A yearly limit on recoveries greatly reduces the benefit,
-  and that test uses one seed, the lowest of the ten.
+  were available. A yearly limit on recoveries greatly reduces the benefit.
+  That test is an average of 10 seeds. The recommendation is a EUR 5M
+  retention with a yearly limit of at least EUR 45M. With parameter risk,
+  this limit gives capital of EUR 93.5M (+/- 1.4M), keeps 56% of the saving
+  from unlimited cover, and is used up in 5.8% of simulated years.
 - **Regional capital** reflects claim frequency only. There are too few
   large claims to compare severity by region.
 - **Hail** uses assumed cover, national average exposure and very few years

@@ -1,13 +1,13 @@
 retention,yearly_limit,capital_eur_m
-EUR 2M,1x layer,111.8
-EUR 5M,1x layer,110.0
-EUR 10M,1x layer,111.0
-EUR 2M,2x layer,100.8
-EUR 5M,2x layer,98.7
-EUR 10M,2x layer,102.8
-EUR 2M,3x layer,86.0
-EUR 5M,3x layer,85.4
-EUR 10M,3x layer,94.6
-EUR 2M,No yearly limit,44.4
-EUR 5M,No yearly limit,65.5
-EUR 10M,No yearly limit,87.2
+EUR 2M,1x layer,119.97829246977346
+EUR 2M,2x layer,108.97248499708807
+EUR 2M,3x layer,94.22026751214555
+EUR 2M,No yearly limit,45.99512058335167
+EUR 5M,1x layer,118.224737755615
+EUR 5M,2x layer,106.95173259120443
+EUR 5M,3x layer,93.53445978286925
+EUR 5M,No yearly limit,69.18896813407994
+EUR 10M,1x layer,119.18462534281991
+EUR 10M,2x layer,110.94295847730487
+EUR 10M,3x layer,102.60381332679803
+EUR 10M,No yearly limit,93.1284626793621

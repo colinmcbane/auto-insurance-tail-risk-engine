@@ -1,30 +1,46 @@
+done seed 2027
+done seed 2037
+done seed 2047
+done seed 2057
+done seed 2067
+done seed 2077
+done seed 2087
+done seed 2097
+done seed 2107
+done seed 2117
 
-base: capital without reinsurance 63.2M EUR
-retention yearly_limit  capital  recovery  used_up_%
-       2M    1 x = 18M     59.8      14.5       58.4
-       2M    2 x = 36M     48.4      21.2       20.0
-       2M    3 x = 54M     32.5      23.1        4.5
-       2M         none     21.8      23.6        0.0
-       5M    1 x = 15M     57.2       9.0       36.9
-       5M    2 x = 30M     45.4      12.0        9.2
-       5M    3 x = 45M     35.6      12.7        1.6
-       5M         none     32.8      12.8        0.0
-      10M    1 x = 10M     57.8       4.5       19.0
-      10M    2 x = 20M     50.2       5.7        3.8
-      10M    3 x = 30M     46.2       5.9        0.5
-      10M         none     45.2       5.9        0.0
+average of 10 seeds, 1,000,000 years each (M EUR a year)
 
-parameter risk: capital without reinsurance 116.5M EUR
-retention yearly_limit  capital  recovery  used_up_%
-       2M    1 x = 18M    111.8      13.3       54.7
-       2M    2 x = 36M    100.8      20.3       26.3
-       2M    3 x = 54M     86.0      23.6       11.4
-       2M         none     44.4      25.7        0.0
-       5M    1 x = 15M    110.0       8.5       38.1
-       5M    2 x = 30M     98.7      12.3       15.2
-       5M    3 x = 45M     85.4      13.7        5.5
-       5M         none     65.5      14.4        0.0
-      10M    1 x = 10M    111.0       4.5       23.4
-      10M    2 x = 20M    102.8       6.1        8.3
-      10M    3 x = 30M     94.6       6.6        2.7
-      10M         none     87.2       6.9        0.0
+base: capital without reinsurance 63.3M EUR (+/- 0.1)
+retention yearly_limit  capital  capital_se  saved  recovery  used_up_%  saving_kept_%
+       2M    1 x = 18M     59.9         0.1    3.5      14.5       58.3            8.4
+       2M    2 x = 36M     48.5         0.1   14.8      21.2       19.9           35.7
+       2M    3 x = 54M     32.5         0.1   30.8      23.1        4.5           74.2
+       2M         none     21.8         0.0   41.5      23.6        0.0          100.0
+       5M    1 x = 15M     57.3         0.1    6.0       9.0       36.8           19.7
+       5M    2 x = 30M     45.5         0.1   17.9      12.0        9.2           58.5
+       5M    3 x = 45M     35.6         0.0   27.7      12.7        1.6           90.9
+       5M         none     32.8         0.0   30.5      12.8        0.0          100.0
+      10M    1 x = 10M     57.9         0.1    5.4       4.5       19.0           30.1
+      10M    2 x = 20M     50.2         0.0   13.1       5.7        3.8           72.4
+      10M    3 x = 30M     46.2         0.0   17.1       5.9        0.5           94.7
+      10M         none     45.2         0.0   18.1       5.9        0.0          100.0
+3 x limit, capital at 2M minus capital at 5M: -3.0M EUR (+/- 0.0)
+
+parameter risk: capital without reinsurance 124.7M EUR (+/- 1.4)
+retention yearly_limit  capital  capital_se  saved  recovery  used_up_%  saving_kept_%
+       2M    1 x = 18M    120.0         1.4    4.7      13.3       54.4            6.0
+       2M    2 x = 36M    109.0         1.4   15.8      20.2       26.2           20.0
+       2M    3 x = 54M     94.2         1.4   30.5      23.5       11.6           38.7
+       2M         none     46.0         0.4   78.7      25.9        0.0          100.0
+       5M    1 x = 15M    118.2         1.4    6.5       8.5       38.0           11.7
+       5M    2 x = 30M    107.0         1.4   17.8      12.2       15.4           32.0
+       5M    3 x = 45M     93.5         1.4   31.2      13.7        5.8           56.2
+       5M         none     69.2         0.7   55.5      14.5        0.0          100.0
+      10M    1 x = 10M    119.2         1.4    5.5       4.5       23.5           17.5
+      10M    2 x = 20M    110.9         1.4   13.8       6.1        8.5           43.6
+      10M    3 x = 30M    102.6         1.4   22.1       6.7        2.9           70.0
+      10M         none     93.1         1.0   31.6       6.9        0.0          100.0
+3 x limit, capital at 2M minus capital at 5M: +0.7M EUR (+/- 0.0)
+
+saved data/processed/reinsurance_limits.parquet
