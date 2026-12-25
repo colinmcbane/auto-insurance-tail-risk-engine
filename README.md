@@ -32,16 +32,17 @@ I used the public French freMTPL2 data because I wanted real policies, and detai
 ## How it fits together
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Public policy and claim data] --> B[SQL cleaning and 80/20 split]
-    B --> C[Claim frequency and cost models]
+    B --> C[Pricing models for claim frequency and cost]
     B --> D[Tail model for large claims]
+    B -->|Overall claim rate| F[Simulation of 10 million years]
     E[French repair prices] --> D
-    C --> F[Simulation of 10 million years]
     D --> F
     F --> G[Capital, scenarios and uncertainty]
     G --> H[Reinsurance and hail tests]
     H --> I[Tableau story and model risk document]
+    C --> I
 ```
 
 ## What I built
@@ -62,7 +63,7 @@ flowchart LR
 
 LightGBM ranks drivers better. I kept the GLM as the pricing model because each factor is a multiplier that can be explained to a regulator, and kept LightGBM as a comparison model. Both under-predict the riskiest tenth of drivers by about 5 to 7%.
 
-A shuffled-data test explained -0.04% of deviance, so I found no sign of data leakage. See the [full comparison](docs/champion_challenger.md).
+When I shuffled the claim results, the model explained almost nothing (-0.04%), so I found no sign of data leakage. See the [full comparison](docs/champion_challenger.md).
 
 I also fitted a seasonal ARIMA model to French vehicle repair prices. It beat a simple trend in backtests (error of 2.28% against 2.91%), but its 95% range held only about 80% of the time. I used it for the central trend only and took the inflation stresses from history.
 
@@ -75,9 +76,13 @@ I also fitted a seasonal ARIMA model to French vehicle repair prices. It beat a 
 
 ![Base model results settle as more years are simulated](outputs/figures/base_convergence.png)
 
+The 1-in-200 loss (VaR) and the average loss in years at least that bad (TVaR) barely move after 1 million simulated years.
+
 ## What drives capital
 
 ![Capital under each scenario](outputs/figures/scenario_capital.png)
+
+In the chart, *cap* is the size limit on a single claim (EUR 20M in the base model) and *xi* is how heavy the tail is (0.82 in the base model).
 
 | Change to one assumption | Change in capital |
 |---|---|
@@ -95,11 +100,13 @@ Simulation noise is about 0.1% of capital. The assumptions matter hundreds of ti
 
 Capital with parameter uncertainty, averaged over 10 runs. With no reinsurance it is EUR 124.7M, slightly different from the headline because these runs are averaged, not pooled.
 
-| Reinsurance covers each claim above | No yearly limit | Yearly limit of 3 layers |
+| Reinsurance covers each claim above | No yearly limit | With a yearly limit |
 |---|---|---|
 | EUR 10M | EUR 93.1M | EUR 102.6M (limit 30M) |
 | **EUR 5M** | EUR 69.2M | **EUR 93.5M (limit 45M)** |
 | EUR 2M | EUR 46.0M | EUR 94.2M (limit 54M) |
+
+Each yearly limit equals three times the most the reinsurer would pay on one claim.
 
 **Recommendation:** buy cover above EUR 5M per claim, with a yearly limit of at least EUR 45M. That cuts capital by about 25%, and the limit is used up in 5.8% of simulated years. With no yearly limit the cut would be about 45%, so the limit is worth negotiating as hard as the starting point.
 
@@ -108,7 +115,7 @@ Capital with parameter uncertainty, averaged over 10 runs. With no reinsurance i
 I wrote down the [method and pass rule](docs/hail_preregistration.md) before running the test.
 
 - **The first model failed.** It rated the 2022 French hail season as a 1-in-291 year, beyond my 1-in-200 limit.
-- **The verdict is sensitive.** Treating 2014 as a 1-in-15 year instead of 1-in-20 would have passed.
+- **The verdict is sensitive.** The model would have passed if I had treated 2014 as a 1-in-15 year instead of 1-in-20.
 - **The updated model passed a check against 2023,** but its accepted range was wide, so this is weak evidence.
 - **Clustering matters.** Hail that hits many cars at once adds EUR 7.5M of capital. The same average cost spread over independent claims adds EUR 0.01M.
 
@@ -124,11 +131,11 @@ The policies cover liability only, so hail cover is an assumption added for this
 ## Limitations
 
 - **Few large claims.** The tail rests on 212 claims, and the fitted shape is heavier at lower thresholds. The parameter uncertainty result does not include the choice of threshold.
-- **The EUR 20M claim limit is a modelling choice.** French motor injury cover is unlimited by law. The evidence is in the [cap justification](docs/cap_justification.md).
+- **The EUR 20M claim limit is a modeling choice.** French motor injury cover is unlimited by law. The evidence is in the [cap justification](docs/cap_justification.md).
 - **Missing costs.** About 27% of reported claims have no recorded cost. The base case treats them as typical claims, which is the cautious choice.
 - **Undated data.** The source does not document the claim year, so I assumed 2005 and adjusted costs to December 2025 with a repair price index. That index may not track injury costs.
 - **Full-year cover.** The simulation assumes every policy is insured for a full year, and uses the overall claim rate, not each policy's GLM price.
-- **Reinsurance is simplified.** Reinsurer default is not modelled and no market prices were available.
+- **Reinsurance is simplified.** Reinsurer default is not modeled and no market prices were available.
 
 The [model risk document](docs/model_risk.md) covers assumptions, validation and monitoring.
 
@@ -167,6 +174,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+Developed with Python 3.9 on macOS. The base and scenario simulations were run with Python 3.13 on Linux.
 
 Run every command from the project root. Steps marked **(long)** take several minutes or more.
 

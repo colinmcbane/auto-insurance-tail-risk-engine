@@ -19,7 +19,7 @@ Buy reinsurance for the part of any claim above EUR 5M, with a yearly limit of a
 ## Main cautions
 
 - The tail is fitted to 212 large claims.
-- The EUR 20M limit on a single claim is a modelling choice, not a contract term.
+- The EUR 20M limit on a single claim is a modeling choice, not a contract term.
 - The first hail model failed its test, rating 2022 as a 1-in-291 year.
 
 Details are in the [model risk document](model_risk.md).
