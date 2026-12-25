@@ -175,7 +175,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Developed with Python 3.9 on macOS. The base and scenario simulations were run with Python 3.13 on Linux.
+Use Python 3.9, which `requirements.txt` is pinned for. The base and scenario simulations were run on Linux with Python 3.13 and newer package versions.
 
 Run every command from the project root. Steps marked **(long)** take several minutes or more.
 
