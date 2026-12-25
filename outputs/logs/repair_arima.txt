@@ -1,0 +1,19 @@
+data                             1996-01 to 2025-12
+ADF p-value, log level (trend)   0.048
+ADF p-value, monthly growth      0.163
+backtest start points            8 (2008-12 to 2022-12)
+             rmse_pct  coverage_all  coverage_36m
+model                                            
+drift           2.909         0.688         0.625
+jan_step        2.771         0.719         0.625
+seasonal_ar     2.284         0.795         0.875
+chosen model                     seasonal_ar
+Ljung-Box p-value, lag 12         0.004
+Ljung-Box p-value, lag 24         0.003
+residual excess kurtosis         3.29
+historical 12m inflation %, p95  6.80
+historical 12m inflation %, p99  8.72
+historical 12m inflation %, max  9.34
+12m factor  mean 1.025  95% 1.005 to 1.044
+24m factor  mean 1.051  95% 1.013 to 1.091
+36m factor  mean 1.080  95% 1.022 to 1.140
